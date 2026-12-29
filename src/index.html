@@ -57,415 +57,9 @@
         background: rgba(100, 116, 139, 0.8);
       }
 
-      /* SVG Exercise Animations (Pauseable via .paused-anim on container) */
+      /* Ex 9 inline SVG animations (pauseable via .paused-anim on container) */
       .paused-anim * {
         animation-play-state: paused !important;
-      }
-
-      /* Ex 1: Rib Breathing (4s Inhale, 6s Exhale = 10s cycle) */
-      @keyframes ribExpand {
-        0%,
-        100% {
-          transform: scaleX(1) scaleY(1);
-          opacity: 0.45;
-        }
-        40% {
-          transform: scaleX(1.22) scaleY(1.06);
-          opacity: 0.95;
-        }
-      }
-      @keyframes handPushL {
-        0%,
-        100% {
-          transform: translateX(0px);
-        }
-        40% {
-          transform: translateX(-11px);
-        }
-      }
-      @keyframes handPushR {
-        0%,
-        100% {
-          transform: translateX(0px);
-        }
-        40% {
-          transform: translateX(11px);
-        }
-      }
-      @keyframes breathHalo {
-        0%,
-        100% {
-          transform: scale(0.82);
-          opacity: 0.2;
-        }
-        40% {
-          transform: scale(1.18);
-          opacity: 0.55;
-        }
-      }
-      .anim-rib-cage {
-        transform-origin: 200px 145px;
-        animation: ribExpand 10s ease-in-out infinite;
-      }
-      .anim-hand-l {
-        animation: handPushL 10s ease-in-out infinite;
-      }
-      .anim-hand-r {
-        animation: handPushR 10s ease-in-out infinite;
-      }
-      .anim-breath-halo {
-        transform-origin: 200px 145px;
-        animation: breathHalo 10s ease-in-out infinite;
-      }
-
-      /* Ex 2: Neck Retraction / Chin Tuck (4.5s cycle) */
-      @keyframes chinTuckHead {
-        0%,
-        15%,
-        100% {
-          transform: translateX(22px) rotate(5deg);
-        }
-        45%,
-        70% {
-          transform: translateX(0px) rotate(0deg);
-        }
-      }
-      @keyframes chinTuckNeck {
-        0%,
-        15%,
-        100% {
-          d: path("M 185 195 Q 198 160 207 125");
-        }
-        45%,
-        70% {
-          d: path("M 185 195 Q 185 160 185 125");
-        }
-      }
-      @keyframes tuckArrow {
-        0%,
-        15%,
-        100% {
-          opacity: 0.25;
-          transform: translateX(6px);
-        }
-        45%,
-        70% {
-          opacity: 1;
-          transform: translateX(-4px);
-        }
-      }
-      .anim-head-tuck {
-        transform-origin: 185px 125px;
-        animation: chinTuckHead 4.5s ease-in-out infinite;
-      }
-      .anim-neck-line {
-        animation: chinTuckNeck 4.5s ease-in-out infinite;
-      }
-      .anim-tuck-arrow {
-        animation: tuckArrow 4.5s ease-in-out infinite;
-      }
-
-      /* Ex 3: Cat-Cow (6s cycle) */
-      @keyframes catCowSpine {
-        0%,
-        100% {
-          d: path("M 135 165 Q 200 192 265 165");
-        } /* Cow dip */
-        50% {
-          d: path("M 135 165 Q 200 118 265 165");
-        } /* Cat arch */
-      }
-      @keyframes catCowHead {
-        0%,
-        100% {
-          transform: translate(265px, 165px) rotate(-22deg);
-        }
-        50% {
-          transform: translate(265px, 165px) rotate(32deg);
-        }
-      }
-      @keyframes catCowPelvis {
-        0%,
-        100% {
-          transform: translate(135px, 165px) rotate(14deg);
-        }
-        50% {
-          transform: translate(135px, 165px) rotate(-18deg);
-        }
-      }
-      .anim-catcow-spine {
-        animation: catCowSpine 6s ease-in-out infinite;
-      }
-      .anim-catcow-head {
-        animation: catCowHead 6s ease-in-out infinite;
-      }
-      .anim-catcow-pelvis {
-        animation: catCowPelvis 6s ease-in-out infinite;
-      }
-
-      /* Ex 4: Thread the Needle (6.5s cycle) */
-      @keyframes threadArm {
-        0%,
-        100% {
-          d: path("M 235 145 L 145 212 L 105 215");
-          stroke: #2dd4bf;
-        }
-        50% {
-          d: path("M 235 145 L 250 85 L 265 42");
-          stroke: #38bdf8;
-        }
-      }
-      @keyframes threadShoulder {
-        0%,
-        100% {
-          transform: translate(0px, 28px) rotate(-16deg);
-        }
-        50% {
-          transform: translate(0px, -10px) rotate(22deg);
-        }
-      }
-      .anim-thread-arm {
-        animation: threadArm 6.5s ease-in-out infinite;
-      }
-      .anim-thread-torso {
-        transform-origin: 235px 155px;
-        animation: threadShoulder 6.5s ease-in-out infinite;
-      }
-
-      /* Ex 5: World's Greatest Stretch (6.5s cycle) */
-      @keyframes wgsArm {
-        0%,
-        100% {
-          d: path("M 230 155 L 245 198 L 238 225");
-          stroke: #f59e0b;
-        }
-        50% {
-          d: path("M 230 155 L 232 95 L 235 45");
-          stroke: #2dd4bf;
-        }
-      }
-      @keyframes wgsTorso {
-        0%,
-        100% {
-          transform: rotate(12deg);
-        }
-        50% {
-          transform: rotate(-16deg);
-        }
-      }
-      .anim-wgs-arm {
-        animation: wgsArm 6.5s ease-in-out infinite;
-      }
-      .anim-wgs-torso {
-        transform-origin: 185px 175px;
-        animation: wgsTorso 6.5s ease-in-out infinite;
-      }
-
-      /* Ex 6: Glute Bridge with 3s Hold (7s cycle) */
-      @keyframes bridgePelvis {
-        0%,
-        15%,
-        100% {
-          transform: translateY(0px);
-        }
-        35%,
-        78% {
-          transform: translateY(-46px);
-        }
-      }
-      @keyframes bridgeBack {
-        0%,
-        15%,
-        100% {
-          d: path("M 120 218 L 210 218");
-        }
-        35%,
-        78% {
-          d: path("M 120 218 L 210 172");
-        }
-      }
-      @keyframes bridgeThigh {
-        0%,
-        15%,
-        100% {
-          d: path("M 210 218 L 270 165");
-        }
-        35%,
-        78% {
-          d: path("M 210 172 L 270 165");
-        }
-      }
-      @keyframes bridgeHoldBadge {
-        0%,
-        30%,
-        82%,
-        100% {
-          opacity: 0;
-          transform: scale(0.9);
-        }
-        40%,
-        75% {
-          opacity: 1;
-          transform: scale(1);
-        }
-      }
-      .anim-bridge-pelvis {
-        animation: bridgePelvis 7s ease-in-out infinite;
-      }
-      .anim-bridge-back {
-        animation: bridgeBack 7s ease-in-out infinite;
-      }
-      .anim-bridge-thigh {
-        animation: bridgeThigh 7s ease-in-out infinite;
-      }
-      .anim-bridge-badge {
-        transform-origin: 210px 135px;
-        animation: bridgeHoldBadge 7s ease-in-out infinite;
-      }
-
-      /* Ex 7: Dead Bug Alternating (7s cycle) */
-      @keyframes dbRightArm {
-        0%,
-        45%,
-        55%,
-        100% {
-          d: path("M 155 212 L 155 142");
-        }
-        20%,
-        30% {
-          d: path("M 155 212 L 85 214");
-        }
-      }
-      @keyframes dbLeftLeg {
-        0%,
-        45%,
-        55%,
-        100% {
-          d: path("M 235 214 L 235 162 L 285 162");
-        }
-        20%,
-        30% {
-          d: path("M 235 214 L 285 208 L 335 208");
-        }
-      }
-      @keyframes dbLeftArm {
-        0%,
-        50%,
-        95%,
-        100% {
-          d: path("M 155 212 L 163 145");
-        }
-        70%,
-        80% {
-          d: path("M 155 212 L 90 210");
-        }
-      }
-      @keyframes dbRightLeg {
-        0%,
-        50%,
-        95%,
-        100% {
-          d: path("M 235 214 L 242 165 L 290 165");
-        }
-        70%,
-        80% {
-          d: path("M 235 214 L 290 212 L 340 212");
-        }
-      }
-      .anim-db-rarm {
-        animation: dbRightArm 7s ease-in-out infinite;
-      }
-      .anim-db-lleg {
-        animation: dbLeftLeg 7s ease-in-out infinite;
-      }
-      .anim-db-larm {
-        animation: dbLeftArm 7s ease-in-out infinite;
-      }
-      .anim-db-rleg {
-        animation: dbRightLeg 7s ease-in-out infinite;
-      }
-
-      /* Ex 8: Prone Swimmer Y-T-W (7.5s cycle) */
-      @keyframes ytwLeft {
-        0%,
-        100% {
-          d: path("M 182 135 L 145 92 L 122 65");
-        } /* Y */
-        33% {
-          d: path("M 182 135 L 138 135 L 98 135");
-        } /* T */
-        66% {
-          d: path("M 182 135 L 152 165 L 135 135");
-        } /* W */
-      }
-      @keyframes ytwRight {
-        0%,
-        100% {
-          d: path("M 218 135 L 255 92 L 278 65");
-        } /* Y */
-        33% {
-          d: path("M 218 135 L 262 135 L 302 135");
-        } /* T */
-        66% {
-          d: path("M 218 135 L 248 165 L 265 135");
-        } /* W */
-      }
-      @keyframes labelY {
-        0%,
-        24%,
-        92%,
-        100% {
-          opacity: 1;
-          fill: #2dd4bf;
-        }
-        30%,
-        85% {
-          opacity: 0.25;
-          fill: #64748b;
-        }
-      }
-      @keyframes labelT {
-        26%,
-        58% {
-          opacity: 1;
-          fill: #2dd4bf;
-        }
-        0%,
-        20%,
-        64%,
-        100% {
-          opacity: 0.25;
-          fill: #64748b;
-        }
-      }
-      @keyframes labelW {
-        60%,
-        90% {
-          opacity: 1;
-          fill: #2dd4bf;
-        }
-        0%,
-        54%,
-        95%,
-        100% {
-          opacity: 0.25;
-          fill: #64748b;
-        }
-      }
-      .anim-ytw-l {
-        animation: ytwLeft 7.5s ease-in-out infinite;
-      }
-      .anim-ytw-r {
-        animation: ytwRight 7.5s ease-in-out infinite;
-      }
-      .anim-lbl-y {
-        animation: labelY 7.5s ease-in-out infinite;
-      }
-      .anim-lbl-t {
-        animation: labelT 7.5s ease-in-out infinite;
-      }
-      .anim-lbl-w {
-        animation: labelW 7.5s ease-in-out infinite;
       }
 
       /* Ex 9: Single Leg Balance + Ankle/Wrist Circles (4s cycle) */
@@ -501,50 +95,6 @@
       .anim-ankle-free {
         transform-origin: 222px 185px;
         animation: spinOrbit 2.5s linear infinite;
-      }
-
-      /* Ex 10: Standing Roll Down (8s cycle) */
-      @keyframes rollSpine {
-        0%,
-        12%,
-        100% {
-          d: path("M 185 155 C 185 125, 185 95, 185 68");
-        }
-        45%,
-        62% {
-          d: path("M 185 155 C 195 125, 232 135, 238 182");
-        }
-      }
-      @keyframes rollHead {
-        0%,
-        12%,
-        100% {
-          transform: translate(185px, 52px);
-        }
-        45%,
-        62% {
-          transform: translate(238px, 196px);
-        }
-      }
-      @keyframes rollArms {
-        0%,
-        12%,
-        100% {
-          d: path("M 185 82 L 185 148");
-        }
-        45%,
-        62% {
-          d: path("M 222 142 L 222 216");
-        }
-      }
-      .anim-roll-spine {
-        animation: rollSpine 8s ease-in-out infinite;
-      }
-      .anim-roll-head {
-        animation: rollHead 8s ease-in-out infinite;
-      }
-      .anim-roll-arms {
-        animation: rollArms 8s ease-in-out infinite;
       }
 
       /* Progress ring smooth transition */
@@ -769,9 +319,9 @@
             >
           </div>
 
-          <!-- Visual Stage: SVG Biomechanical Animation + Circular Countdown -->
+          <!-- Visual Stage: Exercise Animation + Circular Countdown -->
           <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-            <!-- Animated SVG Canvas Container (7 cols) -->
+            <!-- Exercise Animation Container (7 cols) -->
             <div
               id="svg-stage-wrapper"
               class="md:col-span-7 bg-slate-950/90 border border-slate-800/90 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center relative overflow-hidden min-h-[265px]"
@@ -788,10 +338,10 @@
                 "
               ></div>
 
-              <!-- Dynamic SVG Injection Point -->
+              <!-- Dynamic Illustration Injection Point (WebP <img> or SVG) -->
               <div
                 id="svg-diagram-container"
-                class="w-full max-w-[380px] h-[230px] flex items-center justify-center relative z-10 paused-anim"
+                class="w-full max-w-[420px] h-[260px] flex items-center justify-center relative z-10 paused-anim"
               >
                 <!-- Populated by JS -->
               </div>
@@ -805,7 +355,7 @@
                   class="w-1.5 h-1.5 rounded-full bg-slate-500"
                 ></span>
                 <span id="anim-cue-caption"
-                  >Нажмите «Старт» для запуска анимации и таймера</span
+                  >Нажмите «Старт» для запуска таймера</span
                 >
               </div>
             </div>
@@ -1399,210 +949,33 @@
       ); // 900s
 
       // =========================================================================
-      // 2. CUSTOM VECTOR SVG ANIMATIONS FOR ALL 10 EXERCISES
+      // 2. EXERCISE ILLUSTRATIONS (animated WebP + SVG fallback)
       // =========================================================================
+      // Exercise id -> animated WebP (relative to this HTML file).
+      // Exercises without an entry fall back to the inline SVG below.
+      const EXERCISE_MEDIA = {
+        1: "webp/breath.webp",
+        2: "webp/chin-tucks.webp",
+        3: "webp/cow-cat.webp",
+        4: "webp/thead-the-needl.webp",
+        5: "webp/world-greatest-streach.webp",
+        6: "webp/glut-bridge.webp",
+        7: "webp/dead-bug.webp",
+        8: "webp/swim-ywp.webp",
+        10: "webp/standing-rolldown.webp",
+      };
+
+      function getExerciseVisual(ex) {
+        const src = EXERCISE_MEDIA[ex.id];
+        if (src) {
+          return `<img src="${src}" alt="${ex.shortTitle}" class="w-full h-full object-contain rounded-xl" decoding="async" />`;
+        }
+        return getExerciseSVG(ex.id);
+      }
+
+      // Inline SVG fallback (currently only exercise 9; paused via .paused-anim)
       function getExerciseSVG(id) {
         switch (id) {
-          case 1: // Standing Rib Breathing
-            return `
-            <svg viewBox="0 0 400 240" class="w-full h-full">
-              <!-- Breathing Pacer Halo -->
-              <circle cx="200" cy="145" r="56" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="4 4" class="anim-breath-halo" />
-              <!-- Head & Neck -->
-              <circle cx="200" cy="48" r="20" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5" />
-              <line x1="200" y1="68" x2="200" y2="88" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
-              <!-- Shoulders & Spine -->
-              <path d="M 152 94 Q 200 84 248 94" fill="none" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round" />
-              <line x1="200" y1="88" x2="200" y2="215" stroke="#475569" stroke-width="2.5" stroke-dasharray="4 4" />
-              <!-- Expanding Ribcage -->
-              <g class="anim-rib-cage">
-                <ellipse cx="200" cy="145" rx="38" ry="44" fill="rgba(45, 212, 191, 0.14)" stroke="#2dd4bf" stroke-width="2.5" />
-                <path d="M 170 125 Q 200 132 230 125" fill="none" stroke="#2dd4bf" stroke-width="1.5" opacity="0.7" />
-                <path d="M 165 145 Q 200 153 235 145" fill="none" stroke="#2dd4bf" stroke-width="1.5" opacity="0.85" />
-                <path d="M 170 165 Q 200 172 230 165" fill="none" stroke="#2dd4bf" stroke-width="1.5" opacity="0.7" />
-              </g>
-              <!-- Left & Right Arms + Hands on Lower Ribs -->
-              <g class="anim-hand-l">
-                <path d="M 152 94 L 132 145 L 158 155" fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="160" cy="155" r="5" fill="#38bdf8" />
-                <path d="M 148 155 L 134 155 M 139 150 L 133 155 L 139 160" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-              </g>
-              <g class="anim-hand-r">
-                <path d="M 248 94 L 268 145 L 242 155" fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="240" cy="155" r="5" fill="#38bdf8" />
-                <path d="M 252 155 L 266 155 M 261 150 L 267 155 L 261 160" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-              </g>
-              <text x="200" y="226" text-anchor="middle" fill="#64748b" font-size="11" font-family="Inter, sans-serif">Латеральное расширение ребер (4с вдох / 6с выдох)</text>
-            </svg>
-          `;
-
-          case 2: // Neck Retraction / Chin Tucks
-            return `
-            <svg viewBox="0 0 400 240" class="w-full h-full">
-              <!-- Ideal Vertical Alignment Plumb Line -->
-              <line x1="185" y1="25" x2="185" y2="220" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.6" />
-              <text x="178" y="36" text-anchor="end" fill="#2dd4bf" font-size="10" font-family="Inter, sans-serif">Ось позвоночника</text>
-              <!-- Upper Torso / Shoulder Profile -->
-              <path d="M 145 220 C 150 192, 168 182, 185 182 C 206 182, 222 195, 228 220" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5" />
-              <circle cx="185" cy="195" r="6" fill="#64748b" />
-              <!-- Animated Cervical Spine -->
-              <path d="M 185 195 Q 198 160 207 125" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" class="anim-neck-line" />
-              <!-- Animated Head Profile (Facing Right) -->
-              <g class="anim-head-tuck">
-                <circle cx="185" cy="96" r="28" fill="#1e293b" stroke="#e2e8f0" stroke-width="2.5" />
-                <!-- Nose & Chin Profile -->
-                <path d="M 212 90 L 221 98 L 212 103 L 214 114 L 198 118" fill="none" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-                <!-- Ear Marker (aligns with shoulder line) -->
-                <circle cx="185" cy="100" r="4.5" fill="#2dd4bf" />
-              </g>
-              <!-- Horizontal Retraction Cue Arrow -->
-              <g class="anim-tuck-arrow">
-                <line x1="258" y1="98" x2="232" y2="98" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" />
-                <polyline points="239,92 231,98 239,104" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-              </g>
-              <text x="200" y="232" text-anchor="middle" fill="#64748b" font-size="11" font-family="Inter, sans-serif">Горизонтальное задвигание подбородка (профиль)</text>
-            </svg>
-          `;
-
-          case 3: // Cat-Cow
-            return `
-            <svg viewBox="0 0 400 240" class="w-full h-full">
-              <!-- Mat / Floor -->
-              <line x1="70" y1="215" x2="330" y2="215" stroke="#334155" stroke-width="2" stroke-linecap="round" />
-              <!-- Thighs & Shins (Left) -->
-              <path d="M 135 165 L 135 213 L 95 213" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Arms (Right) -->
-              <line x1="265" y1="165" x2="265" y2="213" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" />
-              <!-- Animated Spine (Thoracic Flexion / Extension) -->
-              <path d="M 135 165 Q 200 192 265 165" fill="none" stroke="#2dd4bf" stroke-width="4.5" stroke-linecap="round" class="anim-catcow-spine" />
-              <!-- Pelvis Marker -->
-              <g class="anim-catcow-pelvis">
-                <circle cx="0" cy="0" r="6" fill="#38bdf8" />
-              </g>
-              <!-- Animated Head -->
-              <g class="anim-catcow-head">
-                <line x1="0" y1="0" x2="22" y2="-4" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round" />
-                <circle cx="34" cy="-6" r="14" fill="#1e293b" stroke="#e2e8f0" stroke-width="2.5" />
-              </g>
-              <text x="200" y="232" text-anchor="middle" fill="#64748b" font-size="11" font-family="Inter, sans-serif">Плавная волна между лопатками на четвереньках</text>
-            </svg>
-          `;
-
-          case 4: // Thread the Needle
-            return `
-            <svg viewBox="0 0 400 240" class="w-full h-full">
-              <!-- Floor -->
-              <line x1="65" y1="216" x2="335" y2="216" stroke="#334155" stroke-width="2" stroke-linecap="round" />
-              <!-- Stable Lower Body (Hips over Knees) -->
-              <path d="M 130 155 L 130 214 L 88 214" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Support Arm -->
-              <line x1="255" y1="155" x2="275" y2="214" stroke="#64748b" stroke-width="3" stroke-linecap="round" />
-              <!-- Spine -->
-              <line x1="130" y1="155" x2="235" y2="150" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" />
-              <!-- Rotating Torso & Head -->
-              <g class="anim-thread-torso">
-                <circle cx="272" cy="145" r="14" fill="#1e293b" stroke="#e2e8f0" stroke-width="2.5" />
-                <circle cx="235" cy="145" r="6" fill="#2dd4bf" />
-              </g>
-              <!-- Threading / Reaching Arm -->
-              <path d="M 235 145 L 145 212 L 105 215" fill="none" stroke="#2dd4bf" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="anim-thread-arm" />
-              <!-- Rotation Arc Guide -->
-              <path d="M 145 190 A 90 90 0 0 1 255 62" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5" />
-              <text x="200" y="232" text-anchor="middle" fill="#64748b" font-size="11" font-family="Inter, sans-serif">Скручивание под опорную руку → раскрытие вверх</text>
-            </svg>
-          `;
-
-          case 5: // World's Greatest Stretch
-            return `
-            <svg viewBox="0 0 400 240" class="w-full h-full">
-              <!-- Floor -->
-              <line x1="60" y1="226" x2="340" y2="226" stroke="#334155" stroke-width="2" stroke-linecap="round" />
-              <!-- Back Extended Leg -->
-              <path d="M 175 182 L 118 214 L 82 224" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Front Bent Lunge Leg -->
-              <path d="M 175 182 L 252 172 L 256 224 L 274 224" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Support Hand on Floor -->
-              <line x1="224" y1="158" x2="215" y2="224" stroke="#64748b" stroke-width="3" stroke-linecap="round" />
-              <!-- Torso & Head -->
-              <g class="anim-wgs-torso">
-                <line x1="175" y1="182" x2="230" y2="155" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" />
-                <circle cx="252" cy="142" r="14" fill="#1e293b" stroke="#e2e8f0" stroke-width="2.5" />
-              </g>
-              <!-- Moving Arm (Elbow to Instep -> Reach Up) -->
-              <path d="M 230 155 L 245 198 L 238 225" fill="none" stroke="#2dd4bf" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="anim-wgs-arm" />
-              <text x="200" y="237" text-anchor="middle" fill="#64748b" font-size="10.5" font-family="Inter, sans-serif">Локоть к внутренней стопе → вытяжение рукой вверх</text>
-            </svg>
-          `;
-
-          case 6: // Glute Bridge with Pause
-            return `
-            <svg viewBox="0 0 400 240" class="w-full h-full">
-              <!-- Mat -->
-              <line x1="55" y1="226" x2="345" y2="226" stroke="#334155" stroke-width="2" stroke-linecap="round" />
-              <!-- Head & Upper Back on Floor -->
-              <circle cx="92" cy="210" r="14" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5" />
-              <line x1="106" y1="218" x2="132" y2="218" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" />
-              <!-- Shin & Foot Fixed on Floor -->
-              <path d="M 270 165 L 286 223 L 308 223" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Animated Back & Thigh -->
-              <path d="M 120 218 L 210 218" fill="none" stroke="#2dd4bf" stroke-width="4.5" stroke-linecap="round" class="anim-bridge-back" />
-              <path d="M 210 218 L 270 165" fill="none" stroke="#2dd4bf" stroke-width="4.5" stroke-linecap="round" class="anim-bridge-thigh" />
-              <!-- Pelvis Joint -->
-              <g class="anim-bridge-pelvis">
-                <circle cx="210" cy="218" r="6.5" fill="#38bdf8" />
-              </g>
-              <!-- 3s Hold Indicator -->
-              <g class="anim-bridge-badge">
-                <rect x="172" y="122" width="76" height="22" rx="11" fill="rgba(45, 212, 191, 0.2)" stroke="#2dd4bf" stroke-width="1.2" />
-                <text x="210" y="137" text-anchor="middle" fill="#2dd4bf" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">Пауза 3 сек</text>
-              </g>
-              <text x="200" y="238" text-anchor="middle" fill="#64748b" font-size="10.5" font-family="Inter, sans-serif">Прямая линия плечи–таз–колени без прогиба в пояснице</text>
-            </svg>
-          `;
-
-          case 7: // Dead Bug
-            return `
-            <svg viewBox="0 0 400 240" class="w-full h-full">
-              <!-- Mat -->
-              <line x1="45" y1="224" x2="355" y2="224" stroke="#334155" stroke-width="2" stroke-linecap="round" />
-              <!-- Head & Flat Torso -->
-              <circle cx="122" cy="206" r="14" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5" />
-              <line x1="136" y1="214" x2="238" y2="214" stroke="#e2e8f0" stroke-width="4.5" stroke-linecap="round" />
-              <!-- Lumbar Pressed Flat Indicator -->
-              <rect x="182" y="216" width="32" height="5" rx="2.5" fill="#2dd4bf" />
-              <text x="198" y="237" text-anchor="middle" fill="#2dd4bf" font-size="10.5" font-family="Inter, sans-serif">Поясница плотно прижата к полу</text>
-              <!-- Background Pair (Left Arm & Right Leg) -->
-              <path d="M 155 212 L 163 145" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" class="anim-db-larm" />
-              <path d="M 235 214 L 242 165 L 290 165" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="anim-db-rleg" />
-              <!-- Foreground Active Diagonal (Right Arm & Left Leg) -->
-              <path d="M 155 212 L 155 142" fill="none" stroke="#2dd4bf" stroke-width="3.5" stroke-linecap="round" class="anim-db-rarm" />
-              <path d="M 235 214 L 235 162 L 285 162" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="anim-db-lleg" />
-            </svg>
-          `;
-
-          case 8: // Prone Swimmer Y-T-W (Top-Down View)
-            return `
-            <svg viewBox="0 0 400 240" class="w-full h-full">
-              <!-- Y - T - W Phase Indicators -->
-              <text x="125" y="42" text-anchor="middle" font-size="15" font-weight="700" font-family="Inter, sans-serif" class="anim-lbl-y">Y</text>
-              <text x="200" y="42" text-anchor="middle" font-size="15" font-weight="700" font-family="Inter, sans-serif" class="anim-lbl-t">T</text>
-              <text x="275" y="42" text-anchor="middle" font-size="15" font-weight="700" font-family="Inter, sans-serif" class="anim-lbl-w">W</text>
-              <!-- Top-down Prone Torso & Head -->
-              <circle cx="200" cy="105" r="15" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5" />
-              <rect x="178" y="126" width="44" height="68" rx="16" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.5" />
-              <!-- Scapulae Markers -->
-              <path d="M 186 138 L 194 156" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
-              <path d="M 214 138 L 206 156" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
-              <!-- Legs (Top-down) -->
-              <line x1="188" y1="194" x2="184" y2="222" stroke="#64748b" stroke-width="3.5" stroke-linecap="round" />
-              <line x1="212" y1="194" x2="216" y2="222" stroke="#64748b" stroke-width="3.5" stroke-linecap="round" />
-              <!-- Animated Arms Cycling Y -> T -> W -->
-              <path d="M 182 135 L 145 92 L 122 65" fill="none" stroke="#2dd4bf" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="anim-ytw-l" />
-              <path d="M 218 135 L 255 92 L 278 65" fill="none" stroke="#2dd4bf" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="anim-ytw-r" />
-              <text x="200" y="236" text-anchor="middle" fill="#64748b" font-size="10.5" font-family="Inter, sans-serif">Вид сверху лежа на животе · Сведение лопаток</text>
-            </svg>
-          `;
-
           case 9: // Single Leg Balance + Joint Circles
             return `
             <svg viewBox="0 0 400 240" class="w-full h-full">
@@ -1633,28 +1006,6 @@
                 </g>
               </g>
               <text x="200" y="237" text-anchor="middle" fill="#64748b" font-size="10.5" font-family="Inter, sans-serif">Вращения в запястьях и голеностопе на одной ноге</text>
-            </svg>
-          `;
-
-          case 10: // Standing Roll Down
-            return `
-            <svg viewBox="0 0 400 240" class="w-full h-full">
-              <!-- Floor -->
-              <line x1="110" y1="224" x2="290" y2="224" stroke="#334155" stroke-width="2" stroke-linecap="round" />
-              <!-- Pelvis Plumb Line (Hips stay over heels) -->
-              <line x1="185" y1="30" x2="185" y2="224" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 4" />
-              <!-- Legs (Slightly soft knees) -->
-              <path d="M 185 155 L 188 190 L 185 222 L 202 222" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-              <circle cx="185" cy="155" r="5.5" fill="#38bdf8" />
-              <!-- Segmental Rolling Spine -->
-              <path d="M 185 155 C 185 125, 185 95, 185 68" fill="none" stroke="#2dd4bf" stroke-width="4.5" stroke-linecap="round" class="anim-roll-spine" />
-              <!-- Relaxed Hanging Arms -->
-              <path d="M 185 82 L 185 148" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 2" class="anim-roll-arms" />
-              <!-- Head -->
-              <g class="anim-roll-head">
-                <circle cx="0" cy="0" r="14" fill="#1e293b" stroke="#e2e8f0" stroke-width="2.5" />
-              </g>
-              <text x="200" y="237" text-anchor="middle" fill="#64748b" font-size="10.5" font-family="Inter, sans-serif">Таз над пятками · Позвонок за позвонком вниз и вверх</text>
             </svg>
           `;
         }
@@ -2018,8 +1369,8 @@
         remainingSeconds = ex.duration;
         halfWayNotified = false;
 
-        // Inject custom SVG diagram
-        elSvgDiagramContainer.innerHTML = getExerciseSVG(ex.id);
+        // Inject exercise illustration (WebP or SVG fallback)
+        elSvgDiagramContainer.innerHTML = getExerciseVisual(ex);
 
         // Populate Technique & Benefit
         elTechniqueList.innerHTML = ex.technique
