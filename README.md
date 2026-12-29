@@ -1,7 +1,7 @@
 # 15-Minute Warm-Up · Holistic Mobility Player
 
 A guided 15-minute mobility warm-up in the browser: 10 exercises with a
-countdown timer, animated SVG illustrations, technique steps and short
+countdown timer, animated illustrations (WebP), technique steps and short
 explanations. Currently in Russian; Ukrainian and English are planned.
 
 ## Run

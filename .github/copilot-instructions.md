@@ -2,13 +2,16 @@
 
 ## Project
 
-A single-page 15-minute mobility warm-up player. Everything lives in
-`src/index.html`: Tailwind via CDN, vanilla JS, inline animated SVGs, Web
-Audio. No build, no backend, no persistence (for now). See `docs/SPEC.md`.
+A single-page 15-minute mobility warm-up player. All code lives in
+`src/index.html`: Tailwind via CDN, vanilla JS, Web Audio. Exercise
+illustrations are animated WebPs in `src/webp/` (mapped in `EXERCISE_MEDIA`),
+with an inline SVG fallback for exercise 9. No build, no backend, no
+persistence (for now). See `docs/SPEC.md`.
 
 ## Rules
 
-- Keep it a single file with no build step unless explicitly asked to change that.
+- Keep it a single HTML file (plus the `src/webp/` media folder) with no build
+  step unless explicitly asked to change that.
 - `docs/SPEC.md` is the source of truth. Update it before or together with any
   feature or behavior change (exercises, timings, UI, hotkeys, limitations).
 - Russian is the current default language; Ukrainian (`uk`) and English (`en`)
@@ -29,4 +32,5 @@ Audio. No build, no backend, no persistence (for now). See `docs/SPEC.md`.
 There are no automated tests. Open `src/index.html` in a browser and check:
 timer counts down, Play/Pause, Prev/Next/Reset, auto-advance, side switch for
 exercises 4, 5 and 9, playlist jump, mobile drawer, sound toggle, hotkeys
-(Space, ←, →), completion screen, and no console errors.
+(Space, ←, →), completion screen, every exercise showing its illustration
+(WebP; SVG for 9), and no console errors or failed requests.
